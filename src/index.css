@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --idrisi-primary: #0f2547;
+  --idrisi-secondary: #1e4b8f;
+  --idrisi-accent: #b8933a;
+  --idrisi-accent-soft: rgba(184, 147, 58, 0.14);
+  --idrisi-bg: #f3f5f8;
+  --idrisi-surface: #ffffff;
+  --idrisi-surface-subtle: #f8fafc;
+  --idrisi-sidebar: #0c1d38;
+  --idrisi-sidebar-text: #e2e8f0;
+  --idrisi-text: #0f172a;
+  --idrisi-text-muted: #526075;
+  --idrisi-border: #e2e8f0;
+  --idrisi-font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --idrisi-font-body: 'Public Sans', system-ui, sans-serif;
+  --idrisi-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.dark {
+  --idrisi-bg: #0b1220;
+  --idrisi-surface: #111b2e;
+  --idrisi-surface-subtle: #162238;
+  --idrisi-text: #f1f5f9;
+  --idrisi-text-muted: #94a3b8;
+  --idrisi-border: #22324d;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--idrisi-font-body);
+    background-color: var(--idrisi-bg);
+    color: var(--idrisi-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--idrisi-font-display);
+  }
+}
+
+.font-display {
+  font-family: var(--idrisi-font-display);
+}
+
+.font-mono-num {
+  font-family: var(--idrisi-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle institutional scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print layout for receipts, statements, and reports */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body,
+  main {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .print-area {
+    display: block !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

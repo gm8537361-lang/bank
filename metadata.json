@@ -1,0 +1,6 @@
+{
+  "name": "IDRISI Bank Studio",
+  "description": "Independent demo bank branch management system for managing customers, accounts, transactions, cash registers, loans, employees, reports, and role-based operations using fictional sample data.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
